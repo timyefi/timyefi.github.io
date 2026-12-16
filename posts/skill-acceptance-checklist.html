@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投研 Skill 的验收清单：先看它敢不敢说「数据不足」 · 研究工程笔记</title>
+<meta name="description" content="判断一个投研 Skill 能不能用，不看演示多顺；看它缺数据时怎么写、边界有没有写进输出、换一个对象还能不能复跑。附六个验收问题。">
+<link rel="canonical" href="https://timyefi.github.io/posts/skill-acceptance-checklist.html"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="研究工程笔记" href="https://timyefi.github.io/feed.xml"><meta name="theme-color" content="#0b2545"><meta property="og:type" content="article"><meta property="og:site_name" content="研究工程笔记"><meta property="og:title" content="投研 Skill 的验收清单：先看它敢不敢说「数据不足」 · 研究工程笔记"><meta property="og:description" content="判断一个投研 Skill 能不能用，不看演示多顺；看它缺数据时怎么写、边界有没有写进输出、换一个对象还能不能复跑。附六个验收问题。"><meta property="og:url" content="https://timyefi.github.io/posts/skill-acceptance-checklist.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://timyefi.github.io/assets/hero-wide.png"><meta property="og:image:width" content="1200"><meta name="twitter:image" content="https://timyefi.github.io/assets/hero-wide.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "投研 Skill 的验收清单：先看它敢不敢说「数据不足」 · 研究工程笔记", "description": "判断一个投研 Skill 能不能用，不看演示多顺；看它缺数据时怎么写、边界有没有写进输出、换一个对象还能不能复跑。附六个验收问题。", "url": "https://timyefi.github.io/posts/skill-acceptance-checklist.html", "inLanguage": "zh-CN", "publisher": {"@type": "Organization", "name": "研究工程笔记"}, "datePublished": "2026-12-17"}</script>
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--deep:#07182e;--gold:#c8a45c;
+ --gold2:#e0c084;--ink:#16202c;--muted:#6b7785;--line:#e3e7ec;
+ --bg:#f6f8fa;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Source Han Sans SC','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--navy2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.hero{position:relative;overflow:hidden;color:#fff;isolation:isolate;padding:64px 0 68px;
+ background:linear-gradient(140deg,var(--deep) 0%,var(--navy) 46%,var(--navy2) 100%);
+ border-bottom:1px solid rgba(200,164,92,.32)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.30;
+ background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:46px 46px}
+.hero::after{content:"";position:absolute;z-index:-1;width:760px;height:760px;left:62%;top:-420px;
+ transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(circle,rgba(200,164,92,.30) 0%,rgba(200,164,92,.08) 42%,transparent 68%)}
+.kick{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:2.8px;
+ color:var(--gold2);font-weight:600;margin-bottom:18px}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--gold2);display:block;flex:none}
+.hero h1{margin:0 0 14px;font-size:clamp(28px,4vw,42px);line-height:1.26;font-weight:800;
+ letter-spacing:-.3px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--gold2),#fff7e6 55%,var(--gold2));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 0 8px;color:#c3d2e4;font-size:15.5px;line-height:1.78;max-width:680px}
+.hero nav{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.hero nav a{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:10px;
+ font-size:14px;font-weight:600;transition:.24s}
+.hero nav a.pri{background:linear-gradient(135deg,var(--gold),#b8923f);color:#2a2109;
+ box-shadow:0 8px 22px rgba(200,164,92,.30)}
+.hero nav a.pri:hover{transform:translateY(-2px);text-decoration:none}
+.hero nav a.ghost{background:rgba(255,255,255,.07);color:#dfe8f3;
+ border:1px solid rgba(255,255,255,.22)}
+.hero nav a.ghost:hover{background:rgba(255,255,255,.13);text-decoration:none}
+.hero .stats{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 40px}
+.hero .stats .st{display:flex;align-items:baseline;gap:9px}
+.hero .stats .st b{font-size:26px;font-weight:800;color:#fff;line-height:1.1}
+.hero .stats .st span{font-size:13.5px;color:#9fb3c8}
+@media(max-width:640px){.hero .stats{gap:6px 24px;margin-top:24px}
+ .hero .stats .st b{font-size:22px} .hero .stats .st span{font-size:12.5px}}
+
+.sec{margin:52px 0 20px;display:flex;align-items:center;gap:14px}
+.sec i{width:6px;height:30px;border-radius:3px;background:var(--gold);display:block;flex:none}
+.sec h2{margin:0;font-size:22px;letter-spacing:.4px;color:var(--navy)}
+.sec span{color:var(--muted);font-size:12.5px;letter-spacing:2.2px;font-weight:600}
+.sec hr{flex:1;border:0;border-top:1px solid var(--line);margin:0}
+
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(322px,1fr))}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;
+ background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px 20px;
+ overflow:hidden;transition:.24s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+ background:linear-gradient(90deg,var(--navy),var(--navy2) 55%,var(--gold))}
+.card::after{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;
+ border-radius:0 3px 3px 0;background:var(--gold);opacity:0;transition:.24s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,37,69,.11);
+ border-color:#cfd6de;text-decoration:none}
+.card:hover::after{opacity:1}
+.card h3{margin:0 0 8px;font-size:18px;line-height:1.45;color:var(--navy);letter-spacing:.2px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:1.6px;font-weight:700;color:var(--gold);
+ border:1px solid rgba(200,164,92,.42);background:rgba(200,164,92,.09);border-radius:999px;
+ padding:2px 11px;white-space:nowrap}
+.when{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.arrow{color:var(--gold);font-weight:700}
+
+.article{max-width:760px;margin:0 auto;padding:48px 24px 96px}
+.article h1{font-size:clamp(24px,3vw,32px);line-height:1.32;margin:0 0 10px;color:var(--navy)}
+.article .meta{color:var(--muted);font-size:13px;margin:0 0 32px;padding-bottom:16px;
+ border-bottom:1px solid var(--line)}
+.article p{margin:0 0 18px;font-size:16.5px;line-height:1.9}
+.article h2{font-size:21px;margin:40px 0 14px;color:var(--navy);padding-bottom:8px;
+ border-bottom:1px solid var(--line)}
+.article h3{font-size:17.5px;margin:32px 0 10px;color:var(--navy)}
+.article hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.article blockquote{margin:0 0 18px;padding:2px 18px;border-left:3px solid var(--gold);
+ color:var(--muted)}
+.article code{background:#f0f2f5;padding:1px 6px;border-radius:4px;font-size:14px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.article pre{background:#0e1c2e;color:#e6edf5;padding:16px 18px;border-radius:10px;overflow:auto}
+.article pre code{background:none;padding:0;color:inherit}
+.article ul,.article ol{padding-left:24px;margin:0 0 18px} .article li{margin:0 0 8px}
+.article .tw{overflow-x:auto;margin:0 0 20px;-webkit-overflow-scrolling:touch}
+.article table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+.article th,.article td{border:1px solid var(--line);padding:9px 12px;text-align:left;
+ vertical-align:top}
+.article th{background:#eef2f7;color:var(--navy);font-weight:700;white-space:nowrap}
+.article tbody tr:nth-child(even){background:#fafbfd}
+.article h2,.article h3{scroll-margin-top:18px}
+.article .toc{background:#fff;border:1px solid var(--line);border-radius:12px;
+ padding:16px 20px;margin:0 0 30px}
+.article .toc p{margin:0 0 8px;font-size:12.5px;letter-spacing:2px;font-weight:700;
+ color:var(--muted)}
+.article .toc ol{margin:0;padding-left:20px;font-size:14px;line-height:1.9}
+.article .toc a{color:var(--navy2)}
+.article .toc li{margin:0}
+.article .meta .dot{color:#c8d0d9;padding:0 7px}
+.article .tags{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);
+ display:flex;flex-wrap:wrap;gap:8px}
+.pager{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:26px 0 0}
+.pager a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 18px;
+ background:#fff;transition:.24s}
+.pager a:hover{border-color:#cfd6de;text-decoration:none;transform:translateY(-1px)}
+.pager .lab{font-size:11.5px;letter-spacing:1.6px;color:var(--muted);font-weight:700}
+.pager .tt{margin-top:6px;color:var(--navy);font-weight:600;font-size:15px;line-height:1.5}
+.pager .ph{visibility:hidden}
+.article img{max-width:100%;height:auto;border-radius:10px}
+
+footer.site{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;
+ color:var(--muted);font-size:13px}
+footer.site p{margin:0 0 6px}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(286px,1fr))}}
+@media(max-width:640px){
+ .wrap{padding:0 18px} .hero{padding:46px 0 50px} .grid{grid-template-columns:1fr}
+ .card{padding:20px} .article{padding:34px 18px 64px}
+ .pager{grid-template-columns:1fr} .article p{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="kick"><i></i>RESEARCH ENGINEERING · AI WORKFLOW</div><h1>投研 Skill 的验收清单：先看它敢不敢说「数据不足」</h1><p>判断一个 Skill 值不值得交给它跑研究，不看演示时多顺；看它缺数据时怎么写、边界有没有写进输出、换一个对象还能不能复跑。</p><nav><a class="ghost" href="../index.html">← 全部文章</a><a class="ghost" href="https://github.com/timyefi">GitHub 主页</a><a class="ghost" href="https://ai.researches.cn">AI 投研家园网站</a><a class="ghost" href="../wechat.html">公众号</a></nav></div></header><main class="article"><h1>投研 Skill 的验收清单：先看它敢不敢说「数据不足」</h1><p class="meta">2026-12-17<span class="dot">·</span>理念与方法论<span class="dot">·</span>约 4 分钟</p>
+<p>演示一个投研 Skill 时，最容易看到的是它答得多快、图多漂亮。真正决定它能不能交给研究用的，是另一类问题：数据从哪来、截至哪天、覆盖谁；缺数据时它会不会停下来；结论有没有越过证据。</p>
+<h2 id="先看它怎么处理没有数据">先看它怎么处理「没有数据」</h2>
+<p>一个可用的 Skill，遇到取不到的数据，应该明确说：数据不足、缺什么、试过哪些源；而不是填 0、跳过，或者拿旧数冒充当期。前者把不确定性交还给人；后者会让后面的判断建立在假数字上。</p>
+<h2 id="边界有没有写进输出">再看边界有没有写进输出</h2>
+<p>同一个指标，换口径、换样本期、换对象，结论可能完全不同。所以输出里应该能看到数据截止日、口径、样本范围，以及什么情况下这个读数不能用。有些 Skill 会把「读数—阈值—判定」分开写，并明确判定封顶在「观察」；这不是保守，而是不把统计上的位置硬翻译成买卖动作。</p>
+<h2 id="换一个对象还能不能再跑">能不能换一个对象再跑一遍</h2>
+<p>如果一条流程只对一篇材料有效，它更像一次性的分析，而不是 Skill。可复用的 Skill 会把对象、时间窗、参数暴露出来：换一个主体、换一段时间，按同一套步骤重新取数、重新判断。还要检查它有没有「预存答案」：时效性强的问题直接拿预存结果回答，看着快，其实已经过期。</p>
+<h2 id="事实推断与建议要分开">事实、推断与建议要分开</h2>
+<p>事实是数据里能直接看到的；推断是解释；建议是取舍。好的投研输出至少把前两者写清，并说明推断依赖的假设。它不荐股、不承诺收益，也不替使用者做交易决定。</p>
+<h2 id="六个验收问题">一份六个问题的验收清单</h2>
+<ul>
+<li>数据从哪来、截至哪一天、覆盖哪些对象？</li>
+<li>缺数时写「数据不足」，还是填 0、跳过、拿旧数顶上？</li>
+<li>口径、样本期、适用范围和失效条件写清了吗？</li>
+<li>换一个对象或时间窗，能按同一套步骤复跑吗？</li>
+<li>输出区分了事实、推断和建议吗？判定有没有越过证据？</li>
+<li>结论能回到原始数据核对吗？有没有为了快预存答案？</li>
+</ul>
+<p>这六个问题没有一条在问「它聪不聪明」，问的都是同一件事：出了错，能不能看见、能不能追、能不能改。</p>
+<h2 id="在哪里能看到这些-skill">在哪里能看到这些 Skill</h2>
+<p>AI 投研家园把数据、Skill 和对话放在同一个入口：查数据、找 Skill、建 Skill。目前有 520+ 个体系内 Skill（持续增长）、2.3 万+ 全球 Skill、70+ 数据集、1000 万+ 指标。网站是 <a href="https://ai.researches.cn/">ai.researches.cn</a>，公众号同名、配套：<a href="https://timyefi.github.io/wechat.html">网站与公众号入口</a>。</p>
+<p>边界也再说一次：这些工具用于研究过程中的取数、找 Skill、搭工作流，不做交易执行，不构成投资建议。</p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>文章采用 CC BY-NC 4.0 许可 · 转载请注明来源链接（不署个人名）· 商业用途需另行授权</p>
+  <p>AI 投研家园：<a href="https://ai.researches.cn">网站</a> · <a href="../wechat.html">公众号</a>　|　研究工程 · AI 工作流 · 本机优先</p>
+</div></footer>
+</body>
+</html>

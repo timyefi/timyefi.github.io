@@ -5,6 +5,14 @@
   <description>关于 AI、Skill 工程化与研究工作方法论的写作</description>
   <language>zh-CN</language>
   <item>
+    <title>投研 Skill 的验收清单：先看它敢不敢说「数据不足」</title>
+    <link>https://timyefi.github.io/posts/skill-acceptance-checklist.html</link>
+    <guid isPermaLink="true">https://timyefi.github.io/posts/skill-acceptance-checklist.html</guid>
+    <pubDate>Thu, 17 Dec 2026 07:30:00 +0800</pubDate>
+    <category>理念与方法论</category>
+    <description>判断一个投研 Skill 能不能用，不看演示多顺；看它缺数据时怎么写、边界有没有写进输出、换一个对象还能不能复跑。附六个验收问题。</description>
+  </item>
+  <item>
     <title>AI 投研家园：把投研 Skill 做成一个可对话的入口</title>
     <link>https://timyefi.github.io/posts/aihome-conversational-research-workspace.html</link>
     <guid isPermaLink="true">https://timyefi.github.io/posts/aihome-conversational-research-workspace.html</guid>

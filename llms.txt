@@ -10,10 +10,12 @@
 - [Sitemap](https://timyefi.github.io/sitemap.xml)
 
 ## 最新文章
+- [投研 Skill 的验收清单：先看它敢不敢说「数据不足」](https://timyefi.github.io/posts/skill-acceptance-checklist.html)
 - [AI 投研家园：把投研 Skill 做成一个可对话的入口](https://timyefi.github.io/posts/aihome-conversational-research-workspace.html)
 - [国投证券叶青大模型观点：大模型距离现实世界尚有距离](https://mp.weixin.qq.com/s/1QY1ifW9mJA8NgwHTRx0Bw)
 
-## 全部文章（12 篇）
+## 全部文章（13 篇）
+- [投研 Skill 的验收清单：先看它敢不敢说「数据不足」](https://timyefi.github.io/posts/skill-acceptance-checklist.html) — 判断一个投研 Skill 能不能用，不看演示多顺；看它缺数据时怎么写、边界有没有写进输出、换一个对象还能不能复跑。附六个验收问题。
 - [AI 投研家园：把投研 Skill 做成一个可对话的入口](https://timyefi.github.io/posts/aihome-conversational-research-workspace.html) — AI 投研家园把投研 Skill、数据与对话放在同一个入口：网站负责查数据、找 Skill、建 Skill，公众号写观点、方法与进展；520+ 个体系内 Skill（持续增长），2.3 万+ 全球 Skill，70+ 数据集，1000 万+ 指标。
 - [暴露度不能只看行业标签](https://timyefi.github.io/posts/exposure-beyond-sector-labels.html) — 同一个 CLO 贷款池的 AI 暴露，行业标签读出两成、逐笔核对剩一成、按价格分档只有三个点；三个数差在怎么算的，所以两套算法要并排跑、差额本身才是读数。
 - [先问抵押品，再问借款人](https://timyefi.github.io/posts/collateral-before-borrower.html) — 从一家海外机构周度札记里那组加速卡二手价格出发，把 AI 基建的脆弱性判据从借款人挪到抵押品；二手价有三种口径、本地又没有时间序列，所以只能给形状不给幅度，最后落成一条可机械跟踪的记录与两个可观察的信号。
