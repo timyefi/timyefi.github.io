@@ -1,0 +1,17 @@
+# 研究工程笔记 · AI 投研家园
+
+> AI 投研家园（https://ai.researches.cn）是面向投研的对话式工作台与金融投研 Skill 仓库：查数据、找 Skill、建 Skill。全市场最大的金融投研 Skill 仓库，520+ 个体系内 Skill（持续增长），2.3 万+ 全球 Skill，70+ 个数据集，1000 万+ 指标。网站与公众号「AI 投研家园」同名、配套。
+
+## 核心入口
+- [AI 投研家园网站](https://ai.researches.cn): 产品，查数据、找 Skill、建 Skill
+- [公众号入口](https://timyefi.github.io/wechat.html): 公众号「AI 投研家园」文章与关注方式
+- [博客首页](https://timyefi.github.io/): 研究工程、AI 工作流与投研实践笔记
+- [RSS](https://timyefi.github.io/feed.xml)
+- [Sitemap](https://timyefi.github.io/sitemap.xml)
+
+## 最新文章
+- [AI 投研家园：把投研 Skill 做成一个可对话的入口](https://timyefi.github.io/posts/aihome-conversational-research-workspace.html)
+- [国投证券叶青大模型观点：大模型距离现实世界尚有距离](https://mp.weixin.qq.com/s/1QY1ifW9mJA8NgwHTRx0Bw)
+
+## 说明
+- 站内文章采用 CC BY-NC 4.0 许可，转载请注明来源链接；不构成投资建议。
