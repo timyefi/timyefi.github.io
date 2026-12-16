@@ -129,7 +129,7 @@ footer.site p{margin:0 0 6px}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><div class="kick"><i></i>RESEARCH ENGINEERING · AI WORKFLOW</div><h1>缓存字节数正在取代单价</h1><p>Agent 成本的一等指标正从每百万 token 单价换到每 token 缓存字节数；前缀被击穿时命中量会钉在常数上，这个指纹不依赖任何口径。</p><nav><a class="ghost" href="../index.html">← 全部文章</a><a class="ghost" href="https://github.com/timyefi">GitHub 主页</a></nav></div></header><main class="article"><h1>缓存字节数正在取代单价</h1><p class="meta">2026-09-17<span class="dot">·</span>理念与方法论<span class="dot">·</span>约 4 分钟</p><nav class="toc"><p>目录 · CONTENTS</p><ol><li><a href="#一-比价的那一列-可能选错了">一、比价的那一列，可能选错了</a></li><li><a href="#二-调用量掉到三分之一-账单涨了一倍多">二、调用量掉到三分之一，账单涨了一倍多</a></li><li><a href="#三-命中量钉在一个常数上">三、命中量钉在一个常数上</a></li><li><a href="#四-一个字节的位置-比它的长度重要">四、一个字节的位置，比它的长度重要</a></li><li><a href="#五-另一端-模型厂在压字节">五、另一端：模型厂在压字节</a></li><li><a href="#六-端点被静默替换-是同一个风险的镜像">六、端点被静默替换，是同一个风险的镜像</a></li><li><a href="#七-评估表上要补哪几列">七、评估表上要补哪几列</a></li></ol></nav><h2 id="一-比价的那一列-可能选错了">一、比价的那一列，可能选错了</h2>
+<header class="hero"><div class="wrap"><div class="kick"><i></i>RESEARCH ENGINEERING · AI WORKFLOW</div><h1>缓存字节数正在取代单价</h1><p>Agent 成本的一等指标正从每百万 token 单价换到每 token 缓存字节数；前缀被击穿时命中量会钉在常数上，这个指纹不依赖任何口径。</p><nav><a class="ghost" href="../index.html">← 全部文章</a><a class="ghost" href="https://github.com/timyefi">GitHub 主页</a><a class="ghost" href="../wechat.html">公众号</a></nav></div></header><main class="article"><h1>缓存字节数正在取代单价</h1><p class="meta">2026-09-17<span class="dot">·</span>理念与方法论<span class="dot">·</span>约 4 分钟</p><nav class="toc"><p>目录 · CONTENTS</p><ol><li><a href="#一-比价的那一列-可能选错了">一、比价的那一列，可能选错了</a></li><li><a href="#二-调用量掉到三分之一-账单涨了一倍多">二、调用量掉到三分之一，账单涨了一倍多</a></li><li><a href="#三-命中量钉在一个常数上">三、命中量钉在一个常数上</a></li><li><a href="#四-一个字节的位置-比它的长度重要">四、一个字节的位置，比它的长度重要</a></li><li><a href="#五-另一端-模型厂在压字节">五、另一端：模型厂在压字节</a></li><li><a href="#六-端点被静默替换-是同一个风险的镜像">六、端点被静默替换，是同一个风险的镜像</a></li><li><a href="#七-评估表上要补哪几列">七、评估表上要补哪几列</a></li></ol></nav><h2 id="一-比价的那一列-可能选错了">一、比价的那一列，可能选错了</h2>
 <p>挑模型的时候，大家看的都是同一列数字：每一百万 token 多少钱。这列数字好比较，好填进表格，也好向上解释。</p>
 <p>它默认了一件事：每次调用付的钱差不多。这个默认在短问答上成立：问一句、答一句，输入几百字，输出几百字，价格表上的数字就是账单上的数字。放到长任务上就不成立了。一个跑整周跟踪的流程，一次任务里可能有几十到几百次调用，每次都要把同一段历史重新发一遍。这段历史如果命中了缓存，按折扣价计；没命中，按全价计。同一段内容，两种价格，差了大半个数量级。</p>
 <p>于是一张按「每百万 token 单价」排序的评估表，对这类负载几乎没有解释力。真正决定账单的是另外两样东西：这段历史驻留一次占多少字节，以及它到底有没有被命中。</p>
@@ -162,7 +162,7 @@ footer.site p{margin:0 0 6px}
 <p><em>文中观点仅为个人实践观察，不构成任何投资建议。</em></p><div class="tags"><span class="tag">AI</span><span class="tag">成本</span><span class="tag">研究方法</span><span class="tag">方法论</span></div><nav class="pager"><a href="ai-risk-beyond-ai.html"><span class="lab">← 上一篇</span><span class="tt">把 AI 风险分散到 AI 之外</span></a><a href="three-layer-backtest-framework.html"><span class="lab">下一篇 →</span><span class="tt">回测框架为什么要分三层</span></a></nav></main>
 <footer class="site"><div class="wrap">
   <p>文章采用 CC BY-NC 4.0 许可 · 转载请注明来源链接（不署个人名）· 商业用途需另行授权</p>
-  <p>研究工程 · AI 工作流 · 本机优先</p>
+  <p>研究工程 · AI 工作流 · 本机优先　|　公众号：<a href="../wechat.html">AI 投研家园</a></p>
 </div></footer>
 </body>
 </html>

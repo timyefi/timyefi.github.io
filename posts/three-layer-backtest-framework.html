@@ -129,7 +129,7 @@ footer.site p{margin:0 0 6px}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><div class="kick"><i></i>RESEARCH ENGINEERING · AI WORKFLOW</div><h1>回测框架为什么要分三层</h1><p>把回测写成一段脚本，数字变了却说不出为什么变；拆成数据层、逻辑层、判断层之后，六类常见错误各自有了明确的落点，改一个阈值不必重跑取数，策略能不能发布也第一次有了统一的出口。</p><nav><a class="ghost" href="../index.html">← 全部文章</a><a class="ghost" href="https://github.com/timyefi">GitHub 主页</a></nav></div></header><main class="article"><h1>回测框架为什么要分三层</h1><p class="meta">2026-09-16<span class="dot">·</span>理念与方法论<span class="dot">·</span>约 6 分钟</p><nav class="toc"><p>目录 · CONTENTS</p><ol><li><a href="#一-一个说不清哪里错了的结果">一、一个说不清哪里错了的结果</a></li><li><a href="#二-把一条链切成三段">二、把一条链切成三段</a></li><li><a href="#三-分开之后-问题才变得可以回答">三、分开之后，问题才变得可以回答</a></li><li><a href="#四-有三件事必须在引擎里写死">四、有三件事必须在引擎里写死</a></li><li><a href="#五-判断层凭什么要单独成层">五、判断层凭什么要单独成层</a></li><li><a href="#六-分层不是免费的">六、分层不是免费的</a></li><li><a href="#七-从哪一层开始">七、从哪一层开始</a></li></ol></nav><h2 id="一-一个说不清哪里错了的结果">一、一个说不清哪里错了的结果</h2>
+<header class="hero"><div class="wrap"><div class="kick"><i></i>RESEARCH ENGINEERING · AI WORKFLOW</div><h1>回测框架为什么要分三层</h1><p>把回测写成一段脚本，数字变了却说不出为什么变；拆成数据层、逻辑层、判断层之后，六类常见错误各自有了明确的落点，改一个阈值不必重跑取数，策略能不能发布也第一次有了统一的出口。</p><nav><a class="ghost" href="../index.html">← 全部文章</a><a class="ghost" href="https://github.com/timyefi">GitHub 主页</a><a class="ghost" href="../wechat.html">公众号</a></nav></div></header><main class="article"><h1>回测框架为什么要分三层</h1><p class="meta">2026-09-16<span class="dot">·</span>理念与方法论<span class="dot">·</span>约 6 分钟</p><nav class="toc"><p>目录 · CONTENTS</p><ol><li><a href="#一-一个说不清哪里错了的结果">一、一个说不清哪里错了的结果</a></li><li><a href="#二-把一条链切成三段">二、把一条链切成三段</a></li><li><a href="#三-分开之后-问题才变得可以回答">三、分开之后，问题才变得可以回答</a></li><li><a href="#四-有三件事必须在引擎里写死">四、有三件事必须在引擎里写死</a></li><li><a href="#五-判断层凭什么要单独成层">五、判断层凭什么要单独成层</a></li><li><a href="#六-分层不是免费的">六、分层不是免费的</a></li><li><a href="#七-从哪一层开始">七、从哪一层开始</a></li></ol></nav><h2 id="一-一个说不清哪里错了的结果">一、一个说不清哪里错了的结果</h2>
 <p>写回测最省事的做法，是从取数到出净值一口气写完：拉行情、算信号、按信号买卖、统计收益，一段脚本从头跑到尾。第一次跑通的时候感觉很好，因为屏幕上出现了一个数字，而这个数字看起来像是证据。</p>
 <p>问题要到第二次运行才暴露。把参数换一下，或者把数据补一天，净值变了。变了多少看得见，为什么变看不见——是行情口径动了，是成交价换了日子，还是信号本身就不稳？三种可能混在同一个数字里，没有任何办法把它们分开。</p>
 <p>回测出错的地方本来就不止一处。常见的有六类：用当日收盘的信号在当日成交，这是前视；用今天还存续的券池去回溯历史，这是幸存者偏差；滚动窗口用了中心对齐，这是未来函数；复权价前后混用；成本漏算；以及拿债券的估值中间价当成可以成交的价格。这六类不住在同一个地方，它们分别藏在取数、撮合和判断三个环节里。把三个环节焊成一段脚本，等于把六种病因装进一个不透明的盒子，之后每一次追问都只能靠重跑和猜测来回答。</p>
@@ -169,7 +169,7 @@ footer.site p{margin:0 0 6px}
 <p><em>文中观点仅为个人实践观察，不构成任何投资建议。</em></p><div class="tags"><span class="tag">AI</span><span class="tag">回测</span><span class="tag">研究方法</span><span class="tag">方法论</span></div><nav class="pager"><a href="cache-bytes-over-price.html"><span class="lab">← 上一篇</span><span class="tt">缓存字节数正在取代单价</span></a><a href="retrieval-cheaper-than-reread.html"><span class="lab">下一篇 →</span><span class="tt">检索为什么比重新读一遍便宜</span></a></nav></main>
 <footer class="site"><div class="wrap">
   <p>文章采用 CC BY-NC 4.0 许可 · 转载请注明来源链接（不署个人名）· 商业用途需另行授权</p>
-  <p>研究工程 · AI 工作流 · 本机优先</p>
+  <p>研究工程 · AI 工作流 · 本机优先　|　公众号：<a href="../wechat.html">AI 投研家园</a></p>
 </div></footer>
 </body>
 </html>

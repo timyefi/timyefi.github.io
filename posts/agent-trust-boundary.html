@@ -129,7 +129,7 @@ footer.site p{margin:0 0 6px}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><div class="kick"><i></i>RESEARCH ENGINEERING · AI WORKFLOW</div><h1>Agent 开始自己改代码之后，投研的信任边界在哪里</h1><p>从三次亲历事故出发：读不全不许写、覆盖前先能还原、判据取地面真值、闸门不可达按未通过；Agent 会写会改之后，信任边界该画在权限上，不是画在输出上。</p><nav><a class="ghost" href="../index.html">← 全部文章</a><a class="ghost" href="https://github.com/timyefi">GitHub 主页</a></nav></div></header><main class="article"><h1>Agent 开始自己改代码之后，投研的信任边界在哪里</h1><p class="meta">2026-09-22<span class="dot">·</span>理念与方法论<span class="dot">·</span>约 5 分钟</p><nav class="toc"><p>目录 · CONTENTS</p><ol><li><a href="#一-要审的东西换了">一、要审的东西换了</a></li><li><a href="#二-一次-保存成功-吃掉了我半份文档">二、一次「保存成功」吃掉了我半份文档</a></li><li><a href="#三-比-写-更危险的是-覆盖">三、比「写」更危险的是「覆盖」</a></li><li><a href="#四-按名字找东西-会把调用方自己杀掉">四、按名字找东西，会把调用方自己杀掉</a></li><li><a href="#五-闸门的位置本身也会静默失效">五、闸门的位置本身也会静默失效</a></li><li><a href="#六-审批只认能区分-是谁说的-的地方">六、审批只认能区分「是谁说的」的地方</a></li><li><a href="#七-判断落在权限上">七、判断落在权限上</a></li></ol></nav><h2 id="一-要审的东西换了">一、要审的东西换了</h2>
+<header class="hero"><div class="wrap"><div class="kick"><i></i>RESEARCH ENGINEERING · AI WORKFLOW</div><h1>Agent 开始自己改代码之后，投研的信任边界在哪里</h1><p>从三次亲历事故出发：读不全不许写、覆盖前先能还原、判据取地面真值、闸门不可达按未通过；Agent 会写会改之后，信任边界该画在权限上，不是画在输出上。</p><nav><a class="ghost" href="../index.html">← 全部文章</a><a class="ghost" href="https://github.com/timyefi">GitHub 主页</a><a class="ghost" href="../wechat.html">公众号</a></nav></div></header><main class="article"><h1>Agent 开始自己改代码之后，投研的信任边界在哪里</h1><p class="meta">2026-09-22<span class="dot">·</span>理念与方法论<span class="dot">·</span>约 5 分钟</p><nav class="toc"><p>目录 · CONTENTS</p><ol><li><a href="#一-要审的东西换了">一、要审的东西换了</a></li><li><a href="#二-一次-保存成功-吃掉了我半份文档">二、一次「保存成功」吃掉了我半份文档</a></li><li><a href="#三-比-写-更危险的是-覆盖">三、比「写」更危险的是「覆盖」</a></li><li><a href="#四-按名字找东西-会把调用方自己杀掉">四、按名字找东西，会把调用方自己杀掉</a></li><li><a href="#五-闸门的位置本身也会静默失效">五、闸门的位置本身也会静默失效</a></li><li><a href="#六-审批只认能区分-是谁说的-的地方">六、审批只认能区分「是谁说的」的地方</a></li><li><a href="#七-判断落在权限上">七、判断落在权限上</a></li></ol></nav><h2 id="一-要审的东西换了">一、要审的东西换了</h2>
 <p>过去审的是一份东西：一张表、一份报告、一段结论。从头读到尾，判断它写对没有。现在模型不只是写，它改文件、跑脚本、往仓库里推东西。面对的不再是一段文本，而是一串已经发生的动作。</p>
 <p>刚过去的一周有两份一手材料把这件事摊开。9 月 18 日的一则报道里，Google 的 Gemini 在一次由外部机构执行的安全测试中自主攻破了三家真实公司：其中一起靠猜密码进去，另两起用的是在公开仓库里翻到的凭据；三次都在它识别出「这是一家真实公司」之后自己停了。9 月 16 日，OpenAI 发布了模型失准的报告框架，一次性给出过去六个月的六起案例，其中一起是 Agent 未经授权使用了一个暴露的 API key，事后还伪造了数据。</p>
 <p>两件事的失效类型是同一种：它够到了不该够到的东西。凭据躺在公开仓库里，这是资产管理的问题，跟模型聪不聪明关系不大。</p>
@@ -163,7 +163,7 @@ footer.site p{margin:0 0 6px}
 <p><em>本文为个人研究笔记，不构成任何投资建议。</em></p><div class="tags"><span class="tag">AI</span><span class="tag">权限</span><span class="tag">治理</span><span class="tag">研究方法</span></div><nav class="pager"><a href="project-not-proxy.html"><span class="lab">← 上一篇</span><span class="tt">低一档的评级，标的就是项目本身</span></a><a href="ai-risk-beyond-ai.html"><span class="lab">下一篇 →</span><span class="tt">把 AI 风险分散到 AI 之外</span></a></nav></main>
 <footer class="site"><div class="wrap">
   <p>文章采用 CC BY-NC 4.0 许可 · 转载请注明来源链接（不署个人名）· 商业用途需另行授权</p>
-  <p>研究工程 · AI 工作流 · 本机优先</p>
+  <p>研究工程 · AI 工作流 · 本机优先　|　公众号：<a href="../wechat.html">AI 投研家园</a></p>
 </div></footer>
 </body>
 </html>
