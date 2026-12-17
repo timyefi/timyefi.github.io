@@ -8,6 +8,7 @@
 - [博客首页](https://timyefi.github.io/): 研究工程、AI 工作流与投研实践笔记
 - [RSS](https://timyefi.github.io/feed.xml)
 - [Sitemap](https://timyefi.github.io/sitemap.xml)
+- [全文索引 llms-full.txt](https://timyefi.github.io/llms-full.txt)
 
 ## 最新文章
 - [投研 Skill 的验收清单：先看它敢不敢说「数据不足」](https://timyefi.github.io/posts/skill-acceptance-checklist.html)
