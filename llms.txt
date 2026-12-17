@@ -9,6 +9,9 @@
 - [RSS](https://timyefi.github.io/feed.xml)
 - [Sitemap](https://timyefi.github.io/sitemap.xml)
 - [全文索引 llms-full.txt](https://timyefi.github.io/llms-full.txt)
+- [主站 AI 可读入口 llms.txt](https://ai.researches.cn/llms.txt): 网站当前口径、公开数据入口与取数说明
+- [全站清单 catalog.json](https://ai.researches.cn/storage/catalog.json): 技能 + 数据集一次读完
+- [技能目录 skills.json](https://ai.researches.cn/storage/skills.json)
 
 ## 最新文章
 - [投研 Skill 的验收清单：先看它敢不敢说「数据不足」](https://timyefi.github.io/posts/skill-acceptance-checklist.html)
