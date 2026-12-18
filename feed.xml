@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
+  <item>
+    <title>国投证券叶青大模型观点：大模型距离现实世界尚有距离</title>
+    <link>https://mp.weixin.qq.com/s/1QY1ifW9mJA8NgwHTRxB0w</link>
+    <guid isPermaLink="true">https://mp.weixin.qq.com/s/1QY1ifW9mJA8NgwHTRxB0w</guid>
+    <pubDate>Wed, 16 Dec 2026 17:40:00 +0800</pubDate>
+    <category>公众号</category>
+    <description>同样的模型和公开数据，为什么不同投研的人用出来的结果会差很多；又怎么把判断依据、失效条件和执行工具固化成可复用的 Skill。英文导读：https://timyefi.github.io/wechat-en.html</description>
+  </item>
   <title>研究工程笔记</title>
   <link>https://timyefi.github.io/</link>
   <description>关于 AI、Skill 工程化与研究工作方法论的写作</description>
