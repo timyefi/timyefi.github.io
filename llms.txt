@@ -33,5 +33,10 @@
 - [把一份 Excel 数据库复刻成一个能跑的东西](https://timyefi.github.io/posts/excel-model-to-runnable-skill.html) — 从一张没人敢动的 Excel 数据库出发：先解剖公式与真值再写代码，把数据、逻辑、判断拆成三层，把不能猜的口径问清楚，最后用可重跑的对账证明迁移完成。
 - [这不是答案](https://timyefi.github.io/posts/this-is-not-the-answer.html) — Skill 不是答案，AGI 也不是答案。答案在使用过程中产生——每个人的机器、每个人的数据都需要被单独训练，通用模型解决不了智能在个人这一侧落地的问题。
 
+## 站点与 MCP
+- AI 投研家园: https://ai.researches.cn/
+- 官方 MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=cn.researches.ai
+- MCP 接入说明: https://ai.researches.cn/pages/base/
+
 ## 说明
 - 站内文章采用 CC BY-NC 4.0 许可，转载请注明来源链接；不构成投资建议。
